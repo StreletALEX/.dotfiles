@@ -10,7 +10,7 @@ Saved settings or customization of random things.
 
 ## Apps (WinApps branch)
 
-One-command installer for the apps in `D:\download` using `winget`:
+One-command installer for the apps using `winget`:
 
 ```powershell
 irm https://raw.githubusercontent.com/StreletALEX/.dotfiles/WinApps/WinApps/Install-WinApps.ps1 | iex

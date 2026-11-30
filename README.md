@@ -8,16 +8,6 @@ Saved settings or customization of random things.
 - Windows Terminal Ui 2026-11-25
 - Apps 2026-11-30
 
-## Apps (WinApps branch)
-
-One-command installer for the apps using `winget`:
-
-```powershell
-irm https://raw.githubusercontent.com/StreletALEX/.dotfiles/WinApps/WinApps/Install-WinApps.ps1 | iex
-```
-
-See the `WinApps` branch for details.
-
 ## Useful links
 
 ### Mass Grave — Microsoft Activation Scripts

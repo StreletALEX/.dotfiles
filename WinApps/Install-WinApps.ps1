@@ -81,4 +81,8 @@ $manual = @(
 foreach ($m in $manual) { Write-Host "  - $m" -ForegroundColor Yellow }
 
 Write-Host ""
+Write-Host "=== Useful tools (optional) ===" -ForegroundColor Cyan
+Write-Host "  Mass Grave (activate Windows/Office):  irm https://get.activated.win | iex" -ForegroundColor Yellow
+Write-Host "  Chris Titus winutil (tweaks):          irm https://christitus.com/win | iex" -ForegroundColor Yellow
+Write-Host ""
 Write-Host "=== Done ===" -ForegroundColor Cyan

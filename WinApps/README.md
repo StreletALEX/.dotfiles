@@ -22,4 +22,24 @@ Dry run (list only, no install):
 
 ## Notes
 - Requires `winget` (App Installer) from the Microsoft Store.
-- Apps not available on winget (AMD Software, AMD Ryzen Master, AutoClicker, LegacyLauncher, Wand) are listed at the end for manual install.
+- Apps not available on winget (AMD Software Adrenalin, AMD Ryzen Master, AutoClicker, LegacyLauncher, Wand) are listed at the end of the script for manual install.
+
+## Useful links
+
+### Mass Grave — Microsoft Activation Scripts
+Activates Windows and Office.
+
+- Repo: https://github.com/massgravel/Microsoft-Activation-Scripts
+- Run:
+  ```powershell
+  irm https://get.activated.win | iex
+  ```
+
+### Chris Titus Tech — winutil
+Windows tweaks, installs and optimizations.
+
+- Repo: https://github.com/ChrisTitusTech/winutil
+- Run:
+  ```powershell
+  irm https://christitus.com/win | iex
+  ```

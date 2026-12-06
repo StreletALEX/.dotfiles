@@ -1,0 +1,2 @@
+# bash scripts must keep LF endings or WSL cannot execute them
+ansible/run.sh text eol=lf

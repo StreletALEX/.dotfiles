@@ -1,0 +1,47 @@
+---
+# WinApps — package lists used by ansible/site.yml.
+# Add or remove apps here; the playbook stays the same.
+# Package names must exist on https://community.chocolatey.org
+
+# ---------------------------------------------------------------------------
+# Installed by Ansible via Chocolatey (win_chocolatey)
+# ---------------------------------------------------------------------------
+choco_apps:
+  - { name: bluestacks,        human: BlueStacks }
+  - { name: brave,             human: Brave Browser }
+  - { name: crystaldiskinfo,   human: CrystalDiskInfo }
+  - { name: discord,           human: Discord }
+  - { name: docker-desktop,    human: Docker Desktop }
+  - { name: eartrumpet,        human: EarTrumpet }
+  - { name: epicgameslauncher, human: Epic Games Launcher }
+  - { name: everything,        human: Everything }
+  - { name: faceit,            human: FACEIT }
+  - { name: firefox,           human: Firefox }
+  - { name: git,               human: Git }
+  - { name: gog-galaxy,        human: GOG Galaxy }
+  - { name: jre8,              human: Java 8 Runtime }
+  - { name: lghub,             human: Logitech G HUB }
+  - { name: nodejs-lts,        human: Node.js LTS (includes npm) }
+  - { name: obs-studio,        human: OBS Studio }
+  - { name: python3,           human: Python 3 }
+  - { name: radmin-vpn,        human: Radmin VPN }
+  - { name: steam,            human: Steam }
+  - { name: telegram,          human: Telegram }
+  - { name: vscode,            human: Visual Studio Code }
+  - { name: winrar,           human: WinRAR }
+
+# ---------------------------------------------------------------------------
+# Installed by Ansible via npm (needs nodejs-lts above).
+# npm i -g <name> for each entry.
+# ---------------------------------------------------------------------------
+npm_globals:
+  - opencode-ai   # OpenCode CLI (the Desktop app is the separate winget package)
+  - bun           # Bun JavaScript runtime
+
+# ---------------------------------------------------------------------------
+# Installed by Ansible via pipx (needs python3 above).
+# Uncomment or add CLI tools you want installed with: pipx install <name>
+# ---------------------------------------------------------------------------
+pipx_packages: []
+#  - rich-cli
+#  - black

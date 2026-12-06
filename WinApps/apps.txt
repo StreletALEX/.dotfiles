@@ -19,6 +19,8 @@ Logitech G HUB         choco: lghub
 Node.js LTS (npm)      choco: nodejs-lts
 OBS Studio             choco: obs-studio
 Python 3               choco: python3
+qBittorrent            choco: qbittorrent
+QuickLook              choco: quicklook
 Radmin VPN             choco: radmin-vpn
 Steam                  choco: steam
 Telegram               choco: telegram

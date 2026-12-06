@@ -24,6 +24,8 @@ choco_apps:
   - { name: nodejs-lts,        human: Node.js LTS (includes npm) }
   - { name: obs-studio,        human: OBS Studio }
   - { name: python3,           human: Python 3 }
+  - { name: qbittorrent,       human: qBittorrent }
+  - { name: quicklook,         human: QuickLook }
   - { name: radmin-vpn,        human: Radmin VPN }
   - { name: steam,            human: Steam }
   - { name: telegram,          human: Telegram }

@@ -76,6 +76,8 @@ Every stage is idempotent: re-running only installs what is missing.
 | Node.js LTS (ships npm) | `nodejs-lts` |
 | OBS Studio | `obs-studio` |
 | Python 3 | `python3` |
+| qBittorrent | `qbittorrent` |
+| QuickLook | `quicklook` |
 | Radmin VPN | `radmin-vpn` |
 | Steam | `steam` |
 | Telegram | `telegram` |

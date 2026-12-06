@@ -350,8 +350,21 @@ if ($SkipHotkey) {
     Write-Same 'Skipped (-SkipHotkey).'
 } else {
     $hotkeyScript = Join-Path $winAppsDir 'Disable-SnippingHotkey.ps1'
-    if (Test-Path $hotkeyScript) { & $hotkeyScript }
-    else { Write-Warn2 'Disable-SnippingHotkey.ps1 not found next to this script.' }
+    if (Test-Path $hotkeyScript) {
+        $advKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'
+        $before = (Get-ItemProperty -Path $advKey -Name DisabledHotkeys -ErrorAction SilentlyContinue).DisabledHotkeys
+        & $hotkeyScript
+        $after = (Get-ItemProperty -Path $advKey -Name DisabledHotkeys -ErrorAction SilentlyContinue).DisabledHotkeys
+        if ($before -ne $after) {
+            $ans = Read-Host 'Restart Explorer now so it takes effect immediately? (Y/n)'
+            if ($ans -notmatch '^[nN]') {
+                Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
+                Write-Ok 'Explorer restarted - Win+Shift+S and Win+S are dead now.'
+            } else {
+                Write-Warn2 'The change applies at your next sign-out / reboot.'
+            }
+        }
+    } else { Write-Warn2 'Disable-SnippingHotkey.ps1 not found next to this script.' }
 }
 
 # ---------------------------------------------------------------------

@@ -1,22 +1,59 @@
-winget install -e --id BlueStack.BlueStacks --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Brave.Brave --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Discord.Discord --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Docker.DockerDesktop --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id EpicGames.EpicGamesLauncher --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id voidtools.Everything --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id FACEITLTD.FACEITClient --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Mozilla.Firefox --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Git.Git --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id GOG.Galaxy --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Oracle.JavaRuntimeEnvironment --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Logitech.GHUB --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Modrinth.ModrinthApp --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id OpenJS.NodeJS --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id OBSProject.OBSStudio --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Microsoft.Office --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Anomaly.OpenCode.Desktop --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Famatech.RadminVPN --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Roblox.Roblox --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Valve.Steam --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id Microsoft.VisualStudioCode --source winget --accept-package-agreements --accept-source-agreements --silent
-winget install -e --id RARLab.WinRAR --source winget --accept-package-agreements --accept-source-agreements --silent
+WinApps - every app that has an installer, and which installer is used.
+(The same list as a table lives in README.md.)
+
+== Installed by Ansible via Chocolatey (list: ansible/vars/apps.yml) ==
+BlueStacks             choco: bluestacks
+Brave Browser          choco: brave
+CrystalDiskInfo        choco: crystaldiskinfo
+Discord                choco: discord
+Docker Desktop         choco: docker-desktop
+EarTrumpet             choco: eartrumpet
+Epic Games Launcher    choco: epicgameslauncher
+Everything             choco: everything
+FACEIT                 choco: faceit
+Firefox                choco: firefox
+Git                    choco: git
+GOG Galaxy             choco: gog-galaxy
+Java 8 Runtime         choco: jre8
+Logitech G HUB         choco: lghub
+Node.js LTS (npm)      choco: nodejs-lts
+OBS Studio             choco: obs-studio
+Python 3               choco: python3
+Radmin VPN             choco: radmin-vpn
+Steam                  choco: steam
+Telegram               choco: telegram
+Visual Studio Code     choco: vscode
+WinRAR                 choco: winrar
+
+== Installed by Ansible via npm (needs Node.js above) ==
+OpenCode CLI           npm: opencode-ai
+Bun                    npm: bun
+
+== Installed by Ansible via pip (needs Python above) ==
+pipx                   pip: pipx
+
+== Installed by Install-WinApps.ps1 - Microsoft 365 (Stage 4) ==
+Microsoft 365 (O365ProPlusRetail x64 en-us)   C2R online installer,
+                                              link read live from
+                                              massgrave.dev/office_c2r_links
+                                              (hardcoded fallback link in the script)
+
+== Installed by Install-WinApps.ps1 with winget (no Chocolatey package) ==
+Modrinth App           winget: Modrinth.ModrinthApp
+Roblox                 winget: Roblox.Roblox
+OpenCode Desktop       winget: Anomaly.OpenCode.Desktop
+  (OpenCode exists twice on purpose: CLI via npm, Desktop app via winget.)
+
+== Installed by Install-WinApps.ps1 bootstrap ==
+Windows Subsystem for Linux + Ubuntu   wsl --install        (Ansible controller)
+WinRM HTTPS listener                   ConfigureRemotingForAnsible.ps1
+
+== Registry tweak (Disable-SnippingHotkey.ps1) ==
+Win+Shift+S / Win+S     HKCU\...\Explorer\Advanced -> DisabledHotkeys = "S"
+
+== Manual (no installer exists anywhere) ==
+AMD Software: Adrenalin Edition
+AMD Ryzen Master
+AutoClicker
+LegacyLauncher (Minecraft)
+Wand

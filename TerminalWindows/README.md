@@ -13,6 +13,7 @@ public IP (each in a different color). Includes a startup system-information ban
 - `settings.json` - Windows Terminal settings (background image, opacity, color scheme, font)
 - `Microsoft.PowerShell_profile.ps1` - PowerShell profile (oh-my-posh, Terminal-Icons, banner)
 - `theme.omp.json` - oh-my-posh theme (right-aligned date/time, RAM, local IP, public IP)
+- `wallpaper.jpg` - the background wallpaper (the installer copies it; the web URL is only a fallback)
 - `Install-TerminalWP.ps1` - one-click installer
 - `screenshot.png` - preview
 

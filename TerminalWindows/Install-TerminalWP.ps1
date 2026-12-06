@@ -130,16 +130,25 @@ if (-not (Test-Path $WallpaperFolder)) {
     Write-Same "Wallpaper folder exists: $WallpaperFolder"
 }
 
+# ---------------------------------------------------------------------
+# Wallpaper - ships in the repo, the web URL is only a fallback
+# ---------------------------------------------------------------------
 $wpFile = Join-Path $WallpaperFolder 'wallpaper.jpg'
 if (Test-Path $wpFile) {
     Write-Same 'Wallpaper already present.'
 } else {
-    Write-Host '[*] Downloading wallpaper...'
+    Write-Host '[*] Copying wallpaper from the repo...'
     try {
-        Invoke-WebRequest -Uri 'https://images.unsplash.com/photo-1477346611705-65d1883cee1e?q=80&w=1170&auto=format&fit=crop' -OutFile $wpFile -UseBasicParsing
+        Copy-Item (Get-Asset 'wallpaper.jpg') $wpFile -Force
         Write-Ok "Wallpaper saved: $wpFile"
     } catch {
-        Write-Host "[!] Could not download wallpaper: $_" -ForegroundColor Red
+        Write-Host '[*] Repo copy unreachable - downloading from the web instead...'
+        try {
+            Invoke-WebRequest -Uri 'https://images.unsplash.com/photo-1477346611705-65d1883cee1e?q=80&w=1170&auto=format&fit=crop' -OutFile $wpFile -UseBasicParsing
+            Write-Ok "Wallpaper downloaded: $wpFile"
+        } catch {
+            Write-Host "[!] Could not get the wallpaper: $_" -ForegroundColor Red
+        }
     }
 }
 
